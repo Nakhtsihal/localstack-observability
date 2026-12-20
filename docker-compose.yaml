@@ -1,0 +1,26 @@
+services:
+  grafana:
+    image: grafana/otel-lgtm@sha256:6e5adca86c16a083ab3b0b64a2b023e0edf2ab4aafd2135482fabc2e0e443de2
+    container_name: grafana-lgtm
+    ports:
+      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:4317:4317"
+      - "127.0.0.1:4318:4318"
+      - "127.0.0.1:4040:4040"
+    volumes:
+      - grafana-lgtm-data:/data
+      - ./prometheus.yaml:/otel-lgtm/prometheus.yaml
+  localstack:
+    image: localstack/localstack:4.12.0
+    container_name: localstack
+    ports:
+      - "127.0.0.1:4566:4566"
+    environment:
+      - SERVICES=sqs,iam,sts
+      - DEBUG=1
+    volumes:
+      - ./init/init-aws.sh:/etc/localstack/init/ready.d/init-aws.sh
+
+volumes:
+  grafana-lgtm-data:
+    name: grafana-lgtm-data
